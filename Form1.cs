@@ -22,6 +22,7 @@ namespace SimpleCalculator
             if (TryParseNumbers(out double num1, out double num2))
             {
                 lblResult.Text = $"Результат: {num1 + num2}";
+                AddToHistory(num1, "+", num2, num1 + num2);
             }    
         }
 
@@ -30,7 +31,32 @@ namespace SimpleCalculator
             if (TryParseNumbers(out double num1, out double num2))
             {
                 lblResult.Text = $"Результат: {num1 - num2}";
+                AddToHistory(num1, "-", num2, num1 - num2);
             }    
+        }
+
+        private void btnMultiply_Click(object sender, EventArgs e)
+        {
+            if (TryParseNumbers(out double num1, out double num2))
+            {
+                lblResult.Text = $"Результат: {num1 * num2}";
+                AddToHistory(num1, "x", num2, num1 * num2);
+            }
+        }
+
+        private void btnDivide_Click(object sender, EventArgs e)
+        {
+            if (TryParseNumbers(out double num1, out double num2))
+            {
+                if (num2 == 0)
+                {
+                    MessageBox.Show("Деление на ноль нельзя!", "Ошибка",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                lblResult.Text = $"Результат: {num1 / num2}";
+                AddToHistory(num1, "÷", num2, num1 / num2);
+            }
         }
 
         private void btnClear_Click(object sender, EventArgs e)
@@ -38,6 +64,11 @@ namespace SimpleCalculator
             txtFirstNumber.Clear();
             txtSecondNumber.Clear();
             lblResult.Text = "Результат: 0";
+        }
+
+        private void AddToHistory(double num1, string op, double num2, double result)
+        {
+            lstHistory.Items.Add($"{num1} {op} {num2} = {result}");
         }
 
         private bool TryParseNumbers(out double num1, out double num2)
